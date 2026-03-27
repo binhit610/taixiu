@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Tài Xỉu Cao Cấp - Bàn Chơi & Hộp Lắc Xúc Xắc</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 20% 30%, #0a121f, #03070e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        /* ========== FORM AUTH ========== */
+        .auth-wrapper {
+            background: rgba(10, 20, 28, 0.95);
+            backdrop-filter: blur(16px);
+            border-radius: 56px;
+            padding: 44px 36px;
+            max-width: 480px;
+            margin: 0 auto;
+            border: 2px solid rgba(218, 165, 32, 0.6);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .auth-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            text-align: center;
+            background: linear-gradient(135deg, #F5D742, #D4A017);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 32px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px 22px;
+            background: rgba(255, 255, 240, 0.08);
+            border: 1px solid rgba(218, 165, 32, 0.5);
+            border-radius: 50px;
+            font-size: 1rem;
+            color: #f5e7c8;
+            margin-bottom: 18px;
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(95deg, #e6b422, #c97e1a);
+            border: none;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .switch-auth {
+            text-align: center;
+            margin-top: 20px;
+            color: #c9b37c;
+            cursor: pointer;
+        }
+
+        .error-msg {
+            color: #ff8866;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        /* ========== BÀN CHƠI CHÍNH ========== */
+        .game-layout {
+            display: none;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        /* Bàn cược lớn */
+        .gaming-table {
+            flex: 2;
+            min-width: 300px;
+            background: #0b3b2fcc;
+            background-image: radial-gradient(circle at 25% 40%, rgba(0, 0, 0, 0.3) 2%, transparent 2.5%);
+            background-size: 28px 28px;
+            border-radius: 60px;
+            padding: 28px 24px;
+            border: 3px solid #dbb42c;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.5), inset 0 1px 4px rgba(255, 215, 0, 0.3);
+            backdrop-filter: blur(3px);
+        }
+
+        .table-header {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ffeaac;
+            text-shadow: 2px 2px 0 #8b5a2b;
+            margin-bottom: 25px;
+        }
+
+        /* Khu vực hộp lắc */
+        .dice-box-container {
+            background: #2f2a1f;
+            border-radius: 70px;
+            padding: 15px 20px 25px;
+            margin-bottom: 30px;
+            background: linear-gradient(145deg, #3e3625, #221e12);
+            border: 1px solid #f5bc70;
+            box-shadow: inset 0 0 15px #00000055, 0 10px 20px black;
+        }
+
+        .dice-lid {
+            text-align: center;
+            font-size: 2rem;
+            color: #e5bc7c;
+            letter-spacing: 8px;
+        }
+
+        .dice-inside {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin: 20px 0 10px;
+            background: #1a150ec9;
+            border-radius: 65px;
+            padding: 22px 15px;
+        }
+
+        .dice {
+            width: 95px;
+            height: 95px;
+            background: radial-gradient(circle at 35% 35%, #fff6e5, #f7e5c2);
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.6rem;
+            font-weight: bold;
+            box-shadow: 0 12px 15px rgba(0, 0, 0, 0.5);
+            transition: 0.1s;
+            color: #4a2e1a;
+        }
+
+        .shake-dice-box {
+            animation: shakeHard 0.45s cubic-bezier(0.4, 0.1, 0.2, 1) both;
+        }
+
+        @keyframes shakeHard {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            20% {
+                transform: translate(-8px, 6px) rotate(-10deg);
+            }
+
+            40% {
+                transform: translate(9px, -5px) rotate(9deg);
+            }
+
+            60% {
+                transform: translate(-5px, 3px) rotate(-5deg);
+            }
+
+            80% {
+                transform: translate(4px, -2px) rotate(4deg);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(0);
+            }
+        }
+
+        .roll-trigger {
+            display: flex;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .btn-roll-box {
+            background: radial-gradient(circle at 30% 20%, #f3bc5c, #c97e1a);
+            border: none;
+            padding: 14px 34px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            display: inline-flex;
+            gap: 15px;
+            box-shadow: 0 8px 0 #6a3e0a;
+            transition: 0.07s linear;
+        }
+
+        .btn-roll-box:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #6a3e0a;
+        }
+
+        /* Kết quả */
+        .result-board {
+            background: #010f19bb;
+            border-radius: 48px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+            border: 1px solid #dbb042;
+        }
+
+        .total-big {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffda88;
+        }
+
+        .result-detail {
+            color: #eedba7;
+            margin-top: 12px;
+        }
+
+        /* ===== Bảng cược bên phải ===== */
+        .betting-area {
+            flex: 1;
+            min-width: 280px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 55px;
+            padding: 28px 20px;
+            border: 1px solid #ffcf6e;
+            height: fit-content;
+        }
+
+        .user-card {
+            text-align: center;
+            border-bottom: 2px solid #e6b13e;
+            padding-bottom: 18px;
+        }
+
+        .username-large {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffdd99;
+        }
+
+        .points-badge {
+            font-size: 2rem;
+            font-weight: 800;
+            background: #1e2f1c;
+            display: inline-block;
+            padding: 6px 25px;
+            border-radius: 50px;
+            margin: 12px 0;
+            color: #f7d44a;
+        }
+
+        .bet-options {
+            display: flex;
+            gap: 20px;
+            margin: 35px 0 20px;
+        }
+
+        .bet-option {
+            flex: 1;
+            padding: 16px 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.1s;
+        }
+
+        .bet-tai {
+            background: linear-gradient(145deg, #bc451b, #962d08);
+            color: #ffefcf;
+        }
+
+        .bet-xiu {
+            background: linear-gradient(145deg, #146b9e, #0a425f);
+            color: #eef5ff;
+        }
+
+        .active-bet {
+            outline: 4px solid gold;
+            transform: scale(0.97);
+            filter: brightness(1.1);
+        }
+
+        .current-bet-info {
+            background: #1b1f1a;
+            border-radius: 40px;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            color: #ffce89;
+        }
+
+        .btn-logout {
+            width: 100%;
+            background: #2c2c2c;
+            border: none;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: #ffbe6e;
+            margin-top: 28px;
+            cursor: pointer;
+        }
+
+        .footer-note {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 20px;
+            color: #9c8f6e;
+        }
+
+        @media (max-width: 800px) {
+            .dice {
+                width: 70px;
+                height: 70px;
+                font-size: 2.5rem;
+            }
+
+            .bet-option {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container" id="appRoot">
+        <!-- AUTH PANEL -->
+        <div id="authPanel">
+            <div class="auth-wrapper">
+                <div class="auth-title">🎲 SÒNG TÀI XỈU 🎲</div>
+                <div id="loginFormArea">
+                    <div class="input-group"><input type="text" id="loginUsername" placeholder="Tên đăng nhập"></div>
+                    <div class="input-group"><input type="password" id="loginPassword" placeholder="Mật khẩu"></div>
+                    <button class="btn-auth" id="doLoginBtn">ĐĂNG NHẬP BÀN</button>
+                    <div class="switch-auth" id="gotoRegisterBtn">🔑 Chưa có vé? Đăng ký ngay</div>
+                    <div id="loginError" class="error-msg"></div>
+                </div>
+                <div id="registerFormArea" style="display:none;">
+                    <div class="input-group"><input type="text" id="regUsername" placeholder="Tên (ít nhất 3 ký tự)">
+                    </div>
+                    <div class="input-group"><input type="password" id="regPassword" placeholder="Mật khẩu"></div>
+                    <button class="btn-auth" id="doRegisterBtn">TẠO TÀI KHOẢN</button>
+                    <div class="switch-auth" id="gotoLoginBtn">🏠 Quay lại đăng nhập</div>
+                    <div id="regErrorMsg" class="error-msg"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GIAO DIỆN BÀN CHƠI + HỘP LẮC -->
+        <div id="gamePanel" class="game-layout">
+            <!-- Bàn chơi: hộp xúc xắc và kết quả -->
+            <div class="gaming-table">
+                <div class="table-header"><i class="fas fa-crown"></i> BÀN QUÝ TỘC <i class="fas fa-gem"></i></div>
+                <div class="dice-box-container">
+                    <div class="dice-lid"><i class="fas fa-box-open"></i> HỘP LẮC PHONG THỦY <i class="fas fa-dice"></i>
+                    </div>
+                    <div class="dice-inside" id="diceGroup">
+                        <div class="dice" id="dice1">⚀</div>
+                        <div class="dice" id="dice2">⚁</div>
+                        <div class="dice" id="dice3">⚂</div>
+                    </div>
+                    <div class="roll-trigger">
+                        <button class="btn-roll-box" id="rollBoxBtn"><i class="fas fa-hand-fist"></i> LẮC HỘP <i
+                                class="fas fa-dice-d6"></i></button>
+                    </div>
+                </div>
+                <div class="result-board">
+                    <div class="total-big" id="totalResult">🎯 CHỜ LẮC</div>
+                    <div class="result-detail" id="gameMessage">✨ Chọn cửa Tài hoặc Xỉu bên phải ✨</div>
+                </div>
+            </div>
+
+            <!-- Khu vực cược & thông tin người chơi -->
+            <div class="betting-area">
+                <div class="user-card">
+                    <div><i class="fas fa-user-astronaut"></i> <span class="username-large" id="showUsername">--</span>
+                    </div>
+                    <div class="points-badge"><i class="fas fa-coins"></i> <span id="showPoints">0</span> ĐIỂM</div>
+                    <div style="font-size:0.8rem;">🎲 Mỗi ván: 50 điểm</div>
+                </div>
+                <div class="bet-options">
+                    <button class="bet-option bet-tai" id="taiOption"><i class="fas fa-chart-line"></i> TÀI<br><span
+                            style="font-size:0.7rem;">11-17</span></button>
+                    <button class="bet-option bet-xiu" id="xiuOption"><i class="fas fa-chart-simple"></i> XỈU<br><span
+                            style="font-size:0.7rem;">4-10</span></button>
+                </div>
+                <div class="current-bet-info">
+                    🔥 CƯỢC HIỆN TẠI: <strong id="currentBetLabel">---</strong>
+                </div>
+                <button class="btn-logout" id="logoutGameBtn"><i class="fas fa-sign-out-alt"></i> RỜI BÀN / ĐĂNG
+                    XUẤT</button>
+                <div class="footer-note">⚠️ Giải trí thuần ảo · Không quy đổi tiền thật</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== HỆ THỐNG LOCALSTORAGE ==========
+        let activeUser = null;
+        const BET_VALUE = 50;
+        let currentBetChoice = null;   // 'tai' or 'xiu'
+        let diceVals = [1, 2, 3];
+
+        // DOM elements
+        const authPanelDiv = document.getElementById('authPanel');
+        const gamePanelDiv = document.getElementById('gamePanel');
+        const loginForm = document.getElementById('loginFormArea');
+        const registerForm = document.getElementById('registerFormArea');
+        const loginErrorSpan = document.getElementById('loginError');
+        const regErrorSpan = document.getElementById('regErrorMsg');
+
+        const showUsernameSpan = document.getElementById('showUsername');
+        const showPointsSpan = document.getElementById('showPoints');
+        const currentBetSpan = document.getElementById('currentBetLabel');
+        const totalResultDiv = document.getElementById('totalResult');
+        const gameMessageSpan = document.getElementById('gameMessage');
+
+        const diceElements = [document.getElementById('dice1'), document.getElementById('dice2'), document.getElementById('dice3')];
+        const taiButton = document.getElementById('taiOption');
+        const xiuButton = document.getElementById('xiuOption');
+        const rollBoxBtn = document.getElementById('rollBoxBtn');
+        const logoutBtn = document.getElementById('logoutGameBtn');
+
+        // Helper dice mặt
+        function getDiceSymbol(val) {
+            const symbols = { 1: '⚀', 2: '⚁', 3: '⚂', 4: '⚃', 5: '⚄', 6: '⚅' };
+            return symbols[val];
+        }
+        function updateDiceVisual() {
+            for (let i = 0; i < 3; i++) diceElements[i].innerText = getDiceSymbol(diceVals[i]);
+        }
+
+        // Lắc xúc xắc trong hộp
+        function shakeAndRoll() {
+            for (let i = 0; i < 3; i++) diceVals[i] = Math.floor(Math.random() * 6) + 1;
+            updateDiceVisual();
+            const sum = diceVals[0] + diceVals[1] + diceVals[2];
+            const isTai = (sum >= 11 && sum <= 17);
+            const isXiu = (sum >= 4 && sum <= 10);
+            return { sum, isTai, isXiu };
+        }
+
+        // Lưu users
+        function getUsers() {
+            let raw = localStorage.getItem('taiXiuRoyalUsers');
+            return raw ? JSON.parse(raw) : {};
+        }
+        function saveUsers(users) {
+            localStorage.setItem('taiXiuRoyalUsers', JSON.stringify(users));
+        }
+        function updatePointsForUser(username, newPoints) {
+            let users = getUsers();
+            if (users[username]) {
+                users[username].points = newPoints;
+                saveUsers(users);
+                if (activeUser && activeUser.username === username) {
+                    activeUser.points = newPoints;
+                    showPointsSpan.innerText = newPoints;
+                }
+            }
+        }
+
+        // Đăng nhập
+        function login(username, password) {
+            let users = getUsers();
+            if (!users[username] || users[username].password !== password) {
+                loginErrorSpan.innerText = 'Sai tên hoặc mật khẩu!';
+                return false;
+            }
+            activeUser = { username: username, points: users[username].points };
+            loginErrorSpan.innerText = '';
+            showGameInterface();
+            return true;
+        }
+
+        // Đăng ký
+        function register(username, password) {
+            if (username.length < 3 || password.length < 3) {
+                regErrorSpan.innerText = 'Tên và mật khẩu >= 3 ký tự';
+                return false;
+            }
+            let users = getUsers();
+            if (users[username]) {
+                regErrorSpan.innerText = 'Tên đã tồn tại!';
+                return false;
+            }
+            users[username] = { password: password, points: 1000 };
+            saveUsers(users);
+            activeUser = { username: username, points: 1000 };
+            regErrorSpan.innerText = '';
+            showGameInterface();
+            return true;
+        }
+
+        function showGameInterface() {
+            authPanelDiv.style.display = 'none';
+            gamePanelDiv.style.display = 'flex';
+            showUsernameSpan.innerText = activeUser.username;
+            showPointsSpan.innerText = activeUser.points;
+            resetBetSelectionUI();
+            totalResultDiv.innerHTML = '🎲 HỘP LẮC SẴN SÀNG';
+            gameMessageSpan.innerHTML = 'Chọn Tài hoặc Xỉu, sau đó lắc hộp!';
+            diceVals = [1, 3, 2];
+            updateDiceVisual();
+        }
+
+        function resetBetSelectionUI() {
+            currentBetChoice = null;
+            currentBetSpan.innerText = '---';
+            taiButton.classList.remove('active-bet');
+            xiuButton.classList.remove('active-bet');
+        }
+
+        function enoughPoints() {
+            return activeUser.points >= BET_VALUE;
+        }
+
+        // Xử lý lắc hộp chính (có hiệu ứng)
+        function processLacBox() {
+            if (!currentBetChoice) {
+                gameMessageSpan.innerHTML = '⚠️ Chưa chọn cửa! Hãy bấm Tài hoặc Xỉu trên bàn cược.';
+                return;
+            }
+            if (!enoughPoints()) {
+                gameMessageSpan.innerHTML = '💔 Hết điểm giải trí! Rời bàn và đăng ký lại để nhận 1000 điểm.';
+                return;
+            }
+            // Hiệu ứng shake hộp
+            const diceContainerDiv = document.getElementById('diceGroup');
+            diceContainerDiv.classList.add('shake-dice-box');
+            setTimeout(() => diceContainerDiv.classList.remove('shake-dice-box'), 450);
+
+            setTimeout(() => {
+                // Trừ điểm trước
+                let newPoints = activeUser.points - BET_VALUE;
+                updatePointsForUser(activeUser.username, newPoints);
+
+                const result = shakeAndRoll();
+                const sumPoints = result.sum;
+                totalResultDiv.innerHTML = `🎲 TỔNG: ${sumPoints} 🎲`;
+                let win = false;
+                let msg = '';
+                if (currentBetChoice === 'tai' && result.isTai) {
+                    win = true;
+                    let winAmount = BET_VALUE * 2;
+                    let finalPoints = activeUser.points + winAmount;
+                    updatePointsForUser(activeUser.username, finalPoints);
+                    msg = `🔥 THẮNG! Tổng ${sumPoints} (TÀI). Nhận ${winAmount} điểm! 🔥`;
+                } else if (currentBetChoice === 'xiu' && result.isXiu) {
+                    win = true;
+                    let winAmount = BET_VALUE * 2;
+                    let finalPoints = activeUser.points + winAmount;
+                    updatePointsForUser(activeUser.username, finalPoints);
+                    msg = `🍀 THẮNG! Tổng ${sumPoints} (XỈU). Nhận ${winAmount} điểm! 🍀`;
+                } else {
+                    let correctSide = result.isTai ? 'TÀI' : 'XỈU';
+                    if (sumPoints === 3 || sumPoints === 18) msg = `💀 BÃO XÚC XẮC (${sumPoints})! Thua ${BET_VALUE} điểm 💀`;
+                    else msg = `😭 THUA! Tổng ${sumPoints} (${correctSide}). Mất ${BET_VALUE} điểm. 😭`;
+                }
+                gameMessageSpan.innerHTML = `${msg}<br>🎲 ${diceVals[0]} + ${diceVals[1]} + ${diceVals[2]} = ${sumPoints}`;
+                resetBetSelectionUI();
+                showPointsSpan.innerText = activeUser.points;
+                if (activeUser.points < BET_VALUE) {
+                    gameMessageSpan.innerHTML += '<br><span style="color:orange;">⚠️ Hết điểm! Đăng xuất và tạo tài khoản mới để chơi tiếp.</span>';
+                }
+            }, 200);
+        }
+
+        // Sự kiện
+        taiButton.addEventListener('click', () => {
+            if (!enoughPoints()) { gameMessageSpan.innerHTML = 'Không đủ điểm ảo! Đăng xuất tạo tk mới.'; return; }
+            resetBetSelectionUI();
+            currentBetChoice = 'tai';
+            taiButton.classList.add('active-bet');
+            currentBetSpan.innerText = 'TÀI (11-17 điểm)';
+        });
+        xiuButton.addEventListener('click', () => {
+            if (!enoughPoints()) { gameMessageSpan.innerHTML = 'Không đủ điểm ảo! Đăng xuất tạo tk mới.'; return; }
+            resetBetSelectionUI();
+            currentBetChoice = 'xiu';
+            xiuButton.classList.add('active-bet');
+            currentBetSpan.innerText = 'XỈU (4-10 điểm)';
+        });
+        rollBoxBtn.addEventListener('click', processLacBox);
+        logoutBtn.addEventListener('click', () => {
+            activeUser = null;
+            authPanelDiv.style.display = 'block';
+            gamePanelDiv.style.display = 'none';
+            resetBetSelectionUI();
+        });
+
+        // Chuyển đổi auth
+        document.getElementById('gotoRegisterBtn').addEventListener('click', () => {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+            loginErrorSpan.innerText = '';
+            regErrorSpan.innerText = '';
+        });
+        document.getElementById('gotoLoginBtn').addEventListener('click', () => {
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            loginErrorSpan.innerText = '';
+            regErrorSpan.innerText = '';
+        });
+        document.getElementById('doLoginBtn').addEventListener('click', () => {
+            let user = document.getElementById('loginUsername').value.trim();
+            let pwd = document.getElementById('loginPassword').value;
+            if (user && pwd) login(user, pwd);
+            else loginErrorSpan.innerText = 'Nhập đủ thông tin';
+        });
+        document.getElementById('doRegisterBtn').addEventListener('click', () => {
+            let user = document.getElementById('regUsername').value.trim();
+            let pwd = document.getElementById('regPassword').value;
+            if (user && pwd) register(user, pwd);
+            else regErrorSpan.innerText = 'Nhập đủ thông tin';
+        });
+
+        updateDiceVisual();
+    </script>
+</body>
+
+</html>
